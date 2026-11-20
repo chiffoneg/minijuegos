@@ -73,11 +73,30 @@
     document.getElementById('progreso').classList.toggle('completo', total > 0 && cuenta === total);
   }
 
+  /* Pendientes primero: los jugados pasan al final de su sección.
+     Se reordena al cargar y al volver a la página (no en el momento del clic,
+     para que la tarjeta no se mueva debajo del dedo). */
+  juegos.forEach(function (li, i) { li.dataset.orden = i; });
+
+  function ordenarJugados() {
+    document.querySelectorAll('.juegos').forEach(function (ul) {
+      var items = Array.prototype.slice.call(ul.children);
+      var ordenados = items.slice().sort(function (a, b) {
+        var ja = estado.ids.indexOf(a.dataset.id) !== -1 ? 1 : 0;
+        var jb = estado.ids.indexOf(b.dataset.id) !== -1 ? 1 : 0;
+        return (ja - jb) || (a.dataset.orden - b.dataset.orden);
+      });
+      var cambio = ordenados.some(function (li, i) { return li !== items[i]; });
+      if (cambio) ordenados.forEach(function (li) { ul.appendChild(li); });
+    });
+  }
+
   function revisarCambioDeDia() {
     if (estado.fecha !== hoy()) {
       estado = { fecha: hoy(), ids: [] };
       guardarJugados();
       pintarJugados();
+      ordenarJugados();
     }
     pintarFecha();
   }
@@ -111,13 +130,55 @@
 
   // Sincroniza si hay otra pestaña de la página abierta.
   window.addEventListener('storage', function (e) {
-    if (e.key === CLAVE_JUGADOS) { estado = cargarJugados(); pintarJugados(); }
+    if (e.key === CLAVE_JUGADOS) { estado = cargarJugados(); pintarJugados(); if (document.hidden) ordenarJugados(); }
     if (e.key === CLAVE_TEMA) { aplicarTema(leer(CLAVE_TEMA) || 'auto'); }
   });
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) { estado = cargarJugados(); revisarCambioDeDia(); pintarJugados(); }
+    if (!document.hidden) { estado = cargarJugados(); revisarCambioDeDia(); pintarJugados(); ordenarJugados(); marcarCategoriaActiva(); }
   });
   setInterval(revisarCambioDeDia, 60 * 1000);
+
+  /* ---------- Categoría activa en la barra fija ---------- */
+  var barra = document.querySelector('.barra-fija');
+  var indice = document.querySelector('.indice');
+  var enlacesIndice = Array.prototype.slice.call(document.querySelectorAll('.indice a'));
+  var secciones = enlacesIndice.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var activa = null;
+
+  function marcarCategoriaActiva() {
+    var limite = barra.getBoundingClientRect().bottom + 24;
+    var nueva = null;
+    secciones.forEach(function (s, i) {
+      if (s && s.getBoundingClientRect().top <= limite) nueva = i;
+    });
+    // Al llegar al final de la página, la última sección queda activa.
+    var alFinal = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (alFinal && window.scrollY > 0) nueva = secciones.length - 1;
+    if (nueva === activa) return;
+    activa = nueva;
+    enlacesIndice.forEach(function (a, i) {
+      if (i === nueva) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    // En pantallas chicas, desliza la barra para que se vea la categoría activa.
+    if (nueva !== null) {
+      var a = enlacesIndice[nueva];
+      var izq = a.offsetLeft - indice.offsetLeft;
+      if (izq < indice.scrollLeft || izq + a.offsetWidth > indice.scrollLeft + indice.clientWidth - 24) {
+        indice.scrollLeft = Math.max(0, izq - 8);
+      }
+    }
+  }
+
+  window.addEventListener('scroll', marcarCategoriaActiva, { passive: true });
+  window.addEventListener('resize', marcarCategoriaActiva);
+
+  /* ---------- App instalable (funciona también sin conexión) ---------- */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 
   /* ---------- Tema claro / oscuro / automático ---------- */
   var TEMAS = ['auto', 'claro', 'oscuro'];
@@ -152,5 +213,7 @@
   /* ---------- Inicio ---------- */
   pintarFecha();
   pintarJugados();
+  ordenarJugados();
+  marcarCategoriaActiva();
   aplicarTema(root.dataset.tema);
 })();

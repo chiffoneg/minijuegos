@@ -6,8 +6,11 @@ Una página con todos mis minijuegos diarios favoritos (palabras, crucigramas, g
 
 ## Qué tiene
 
-- Los juegos agrupados por categoría, con un índice arriba para saltar a cada una.
-- **Jugados hoy:** al abrir un juego se marca solo; también se puede marcar o desmarcar con el círculo de la derecha. La cuenta se reinicia a la medianoche y se guarda en el navegador.
+- Los juegos agrupados por categoría, con una barra fija arriba para saltar a cada una; la categoría en la que estás queda resaltada.
+- **Jugados hoy:** al abrir un juego se marca solo; también se puede marcar o desmarcar con el círculo de la derecha. El contador (`0/24`) está en la barra fija. La cuenta se reinicia a la medianoche y se guarda en el navegador.
+- **Pendientes primero:** los juegos ya jugados pasan al final de su sección cuando volvés a la página.
+- **Instalable:** se puede agregar a la pantalla de inicio del celular y abrir como una app.
+- **Vista previa** con imagen al compartir el link.
 - **Modo oscuro:** automático según el sistema, o fijo en claro u oscuro con el botón de arriba.
 - **Idioma** de cada juego (ES / EN).
 
