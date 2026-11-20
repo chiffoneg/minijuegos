@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="es" data-tema="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minijuegos — juegos diarios de palabras, geografía, números y fútbol</title>
+  <meta name="description" content="Todos los minijuegos diarios en un solo lugar: Wordle en español, Boludle, Contexto, Conexo, crucigramas, Worldle, Globle, Flagle, Nerdle, Futbol11 y más.">
+  <link rel="canonical" href="https://chiffoneg.github.io/minijuegos/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Minijuegos">
+  <meta property="og:description" content="Todos los minijuegos diarios en un solo lugar: palabras, crucigramas, geografía, banderas, números y fútbol.">
+  <meta property="og:url" content="https://chiffoneg.github.io/minijuegos/">
+  <meta property="og:locale" content="es_AR">
+  <meta name="theme-color" content="#f7f7f8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Aplica el tema guardado antes de pintar, para evitar parpadeos.
+    (function () {
+      try {
+        var tema = localStorage.getItem('minijuegos:tema');
+        if (tema === 'claro' || tema === 'oscuro' || tema === 'auto') document.documentElement.dataset.tema = tema;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar a los juegos</a>
+
+  <header class="cabecera contenedor">
+    <div class="cabecera-barra">
+      <p class="fecha" id="fecha">&nbsp;</p>
+      <button class="boton-tema" id="boton-tema" type="button" aria-label="Cambiar tema">
+        <span class="boton-tema-icono" aria-hidden="true">◐</span>
+        <span class="boton-tema-texto">Automático</span>
+      </button>
+    </div>
+    <h1 class="titulo">Minijuegos</h1>
+    <p class="bajada">Los juegos diarios de palabras, geografía, números y fútbol, todos en un lugar. Cada uno se abre en una pestaña nueva.</p>
+  </header>
+
+  <div class="barra-fija">
+    <div class="barra-fija-contenido contenedor">
+      <p class="contador" id="progreso" aria-live="polite" title="Juegos que jugaste hoy">
+        <span class="solo-lector">Hoy jugaste </span><strong id="progreso-cuenta">0</strong><span aria-hidden="true">/</span><span class="solo-lector"> de </span><span id="progreso-total">23</span>
+      </p>
+      <nav class="indice" aria-label="Categorías">
+        <ul>
+          <li><a href="#palabras">Palabras</a></li>
+          <li><a href="#crucigramas">Crucigramas</a></li>
+          <li><a href="#geografia">Geografía</a></li>
+          <li><a href="#banderas">Banderas</a></li>
+          <li><a href="#numeros">Números y lógica</a></li>
+          <li><a href="#ingenio">Ingenio</a></li>
+          <li><a href="#futbol">Fútbol</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="progreso-barra" aria-hidden="true"><span id="progreso-relleno"></span></div>
+  </div>
+
+  <main id="contenido" class="contenedor">
+
+    <section class="categoria" id="palabras" data-cat="palabras">
+      <h2>Palabras</h2>
+      <ul class="juegos">
+        <li class="juego" data-id="wordle-espanol">
+          <a class="juego-link" href="https://wordleespanol.org/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=wordleespanol.org&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Wordle Español</span>
+              <span class="juego-desc">Adiviná la palabra de 5 letras. Sin límite de partidas.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Wordle Español como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="boludle">
+          <a class="juego-link" href="https://www.boludle.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=boludle.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Boludle</span>
+              <span class="juego-desc">El Wordle argentino, con palabras bien nuestras.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Boludle como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="contexto">
+          <a class="juego-link" href="https://contexto.me/es/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=contexto.me&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Contexto</span>
+              <span class="juego-desc">Encontrá la palabra secreta: cada intento te dice qué tan cerca estás.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Contexto como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="conexo">
+          <a class="juego-link" href="https://conexo.ws/es/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=conexo.ws&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Conexo</span>
+              <span class="juego-desc">Armá 4 grupos de 4 palabras que tengan algo en común.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Conexo como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="conexiones-argentinas">
+          <a class="juego-link" href="https://www.conexionesargentinas.com.ar/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=conexionesargentinas.com.ar&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Conexiones Argentinas</span>
+              <span class="juego-desc">Agrupá palabras por tema, en versión bien argentina.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Conexiones Argentinas como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="poople">
+          <a class="juego-link" href="https://poople.io/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=poople.io&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Poople</span>
+              <span class="juego-desc">Convertí la palabra del día en POOP cambiando una letra por vez.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Poople como jugado hoy"></button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="crucigramas" data-cat="crucigramas">
+      <h2>Crucigramas</h2>
+      <ul class="juegos">
+        <li class="juego" data-id="crucigrama-la-nacion">
+          <a class="juego-link" href="https://www.lanacion.com.ar/juegos/crucigrama/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=lanacion.com.ar&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Crucigrama La Nación</span>
+              <span class="juego-desc">El crucigrama clásico del diario, uno nuevo cada día.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Crucigrama La Nación como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="criptico">
+          <a class="juego-link" href="https://criptico.es/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=criptico.es&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Críptico</span>
+              <span class="juego-desc">Una definición críptica por día para descifrar.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Críptico como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="mini-criptico">
+          <a class="juego-link" href="https://minicriptico.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=minicriptico.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Mini Críptico</span>
+              <span class="juego-desc">Un crucigrama críptico cortito, nuevo todos los días.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Mini Críptico como jugado hoy"></button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="geografia" data-cat="geografia">
+      <h2>Geografía</h2>
+      <ul class="juegos">
+        <li class="juego" data-id="worldle">
+          <a class="juego-link" href="https://worldle.teuteuf.fr/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=worldle.teuteuf.fr&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Worldle</span>
+              <span class="juego-desc">Adiviná el país por su silueta.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Worldle como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="globle">
+          <a class="juego-link" href="https://globle-game.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=globle-game.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Globle</span>
+              <span class="juego-desc">Adiviná el país: el mapa te marca en colores si estás frío o caliente.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Globle como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="travle">
+          <a class="juego-link" href="https://travle.earth/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=travle.earth&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Travle</span>
+              <span class="juego-desc">Uní dos países pasando por los del medio, en la menor cantidad de intentos.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Travle como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="maptap">
+          <a class="juego-link" href="https://maptap.gg/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=maptap.gg&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">MapTap</span>
+              <span class="juego-desc">Ubicá 5 lugares del mundo en un globo 3D.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar MapTap como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="farflung">
+          <a class="juego-link" href="https://farflung.game/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=farflung.game&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Farflung</span>
+              <span class="juego-desc">Marcá un país para cada consigna. Cuanto más rebuscado, mejor.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Farflung como jugado hoy"></button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="banderas" data-cat="banderas">
+      <h2>Banderas</h2>
+      <ul class="juegos">
+        <li class="juego" data-id="flagle">
+          <a class="juego-link" href="https://www.flagle.io/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=flagle.io&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Flagle</span>
+              <span class="juego-desc">Adiviná el país por su bandera en 6 intentos, con rondas extra.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Flagle como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="flagle-game">
+          <a class="juego-link" href="https://flagle-game.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=flagle-game.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Flagle Game</span>
+              <span class="juego-desc">Banderas para adivinar, con modo diario e ilimitado.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Flagle Game como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="flaggle">
+          <a class="juego-link" href="https://www.flaggle.net/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=flaggle.net&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Flaggle</span>
+              <span class="juego-desc">Adiviná la bandera: cada intento te muestra qué colores coinciden.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Flaggle como jugado hoy"></button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="numeros" data-cat="numeros">
+      <h2>Números y lógica</h2>
+      <ul class="juegos">
+        <li class="juego" data-id="nerdle">
+          <a class="juego-link" href="https://nerdlegame.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=nerdlegame.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Nerdle</span>
+              <span class="juego-desc">Como Wordle, pero con cuentas: adiviná la ecuación.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Nerdle como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="phone-numble">
+          <a class="juego-link" href="https://phonenumble.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=phonenumble.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Phone Numble</span>
+              <span class="juego-desc">Adiviná el número de teléfono escondido en 8 intentos.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Phone Numble como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="inkwell">
+          <a class="juego-link" href="https://inkwellgames.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=inkwellgames.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Inkwell Games</span>
+              <span class="juego-desc">Puzzles de lógica diarios: Stars, Fields, Loopy River y Mosaic.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Inkwell Games como jugado hoy"></button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="ingenio" data-cat="ingenio">
+      <h2>Ingenio</h2>
+      <ul class="juegos">
+        <li class="juego" data-id="fermi">
+          <a class="juego-link" href="https://fermi.gg/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=fermi.gg&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Fermi</span>
+              <span class="juego-desc">Tres preguntas imposibles y una sola estimación para cada una.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Fermi como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="krillion">
+          <a class="juego-link" href="https://krillion.io/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=krillion.io&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Krillion</span>
+              <span class="juego-desc">Siete consignas a contrarreloj. Las respuestas menos obvias suman más.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Krillion como jugado hoy"></button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="futbol" data-cat="futbol">
+      <h2>Fútbol</h2>
+      <ul class="juegos">
+        <li class="juego" data-id="futbol11">
+          <a class="juego-link" href="https://futbol11.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=futbol11.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Futbol11</span>
+              <span class="juego-desc">Juegos diarios de fútbol: adiviná jugadores, armá formaciones y más.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Futbol11 como jugado hoy"></button>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="pie contenedor">
+    <p>Cada juego pertenece a sus creadores; esta página solo reúne los links. Lo que marcás como jugado se guarda en tu navegador y se reinicia a la medianoche.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
