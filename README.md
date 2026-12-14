@@ -1,6 +1,6 @@
 # Minijuegos
 
-Una página con todos mis minijuegos diarios favoritos (palabras, crucigramas, geografía, banderas, números, ingenio y fútbol), separados por secciones. Cada juego se abre en una pestaña nueva.
+Una página con todos mis minijuegos diarios favoritos (ingenio, geografía, crucigramas, palabras, banderas y números), separados por secciones. Cada juego se abre en una pestaña nueva.
 
 **Sitio:** https://chiffoneg.github.io/minijuegos/
 

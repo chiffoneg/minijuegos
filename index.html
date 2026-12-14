@@ -59,13 +59,12 @@
       <nav class="indice" aria-label="Categorías">
         <ul>
           <li><a href="#mas-jugados">Más jugados</a></li>
-          <li><a href="#futbol">Fútbol</a></li>
-          <li><a href="#crucigramas">Crucigramas</a></li>
+          <li><a href="#ingenio">Ingenio</a></li>
           <li><a href="#geografia">Geografía</a></li>
+          <li><a href="#crucigramas">Crucigramas</a></li>
           <li><a href="#palabras">Palabras</a></li>
           <li><a href="#banderas">Banderas</a></li>
           <li><a href="#numeros">Números y lógica</a></li>
-          <li><a href="#ingenio">Ingenio</a></li>
         </ul>
       </nav>
     </div>
@@ -81,9 +80,75 @@
       <ul class="juegos" id="mas-jugados-lista"></ul>
     </section>
 
-    <section class="categoria" id="futbol" data-cat="futbol">
-      <h2>Fútbol</h2>
+    <section class="categoria" id="ingenio" data-cat="ingenio">
+      <h2>Ingenio</h2>
       <ul class="juegos">
+        <li class="juego" data-id="fermi">
+          <a class="juego-link" href="https://fermi.gg/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=fermi.gg&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Fermi</span>
+              <span class="juego-desc">Tres preguntas imposibles y una sola estimación para cada una.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Fermi como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="krillion">
+          <a class="juego-link" href="https://krillion.io/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=krillion.io&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Krillion</span>
+              <span class="juego-desc">Siete consignas a contrarreloj. Las respuestas menos obvias suman más.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Krillion como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="herdict">
+          <a class="juego-link" href="https://herdict.fun/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=herdict.fun&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Herdict</span>
+              <span class="juego-desc">Siete preguntas que se responden con un número: adiviná cuál elige la mayoría.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Herdict como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="noillirk">
+          <a class="juego-link" href="https://noillirk.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=noillirk.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Noillirk</span>
+              <span class="juego-desc">El Krillion al revés: diez consignas donde suma más la respuesta más común.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Noillirk como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="jetish">
+          <a class="juego-link" href="https://jetish.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=jetish.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Jetish</span>
+              <span class="juego-desc">Siete consignas con un número objetivo: nombrá algo que se acerque lo más posible.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Jetish como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="size-it-up">
+          <a class="juego-link" href="https://magnitudle.com/size-it-up" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=magnitudle.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Size It Up</span>
+              <span class="juego-desc">Ajustá el tamaño de cinco siluetas comparándolas con algo conocido.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Size It Up como jugado hoy"></button>
+        </li>
         <li class="juego" data-id="futbol11">
           <a class="juego-link" href="https://futbol11.com/" target="_blank" rel="noopener">
             <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=futbol11.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
@@ -94,45 +159,6 @@
             <span class="juego-idioma" title="En inglés">EN</span>
           </a>
           <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Futbol11 como jugado hoy"></button>
-        </li>
-      </ul>
-    </section>
-
-    <section class="categoria" id="crucigramas" data-cat="crucigramas">
-      <h2>Crucigramas</h2>
-      <ul class="juegos">
-        <li class="juego" data-id="crucigrama-la-nacion">
-          <a class="juego-link" href="https://www.lanacion.com.ar/juegos/crucigrama/" target="_blank" rel="noopener">
-            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=lanacion.com.ar&amp;sz=64" alt="" width="32" height="32" loading="lazy">
-            <span class="juego-texto">
-              <span class="juego-nombre">Crucigrama La Nación</span>
-              <span class="juego-desc">El crucigrama clásico del diario, uno nuevo cada día.</span>
-            </span>
-            <span class="juego-idioma" title="En español">ES</span>
-          </a>
-          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Crucigrama La Nación como jugado hoy"></button>
-        </li>
-        <li class="juego" data-id="criptico">
-          <a class="juego-link" href="https://criptico.es/" target="_blank" rel="noopener">
-            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=criptico.es&amp;sz=64" alt="" width="32" height="32" loading="lazy">
-            <span class="juego-texto">
-              <span class="juego-nombre">Críptico</span>
-              <span class="juego-desc">Una definición críptica por día para descifrar.</span>
-            </span>
-            <span class="juego-idioma" title="En español">ES</span>
-          </a>
-          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Críptico como jugado hoy"></button>
-        </li>
-        <li class="juego" data-id="mini-criptico">
-          <a class="juego-link" href="https://minicriptico.com/" target="_blank" rel="noopener">
-            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=minicriptico.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
-            <span class="juego-texto">
-              <span class="juego-nombre">Mini Críptico</span>
-              <span class="juego-desc">Un crucigrama críptico cortito, nuevo todos los días.</span>
-            </span>
-            <span class="juego-idioma" title="En español">ES</span>
-          </a>
-          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Mini Críptico como jugado hoy"></button>
         </li>
       </ul>
     </section>
@@ -205,6 +231,45 @@
             <span class="juego-idioma" title="En español">ES</span>
           </a>
           <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Países del Mundo Quiz como jugado hoy"></button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="categoria" id="crucigramas" data-cat="crucigramas">
+      <h2>Crucigramas</h2>
+      <ul class="juegos">
+        <li class="juego" data-id="crucigrama-la-nacion">
+          <a class="juego-link" href="https://www.lanacion.com.ar/juegos/crucigrama/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=lanacion.com.ar&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Crucigrama La Nación</span>
+              <span class="juego-desc">El crucigrama clásico del diario, uno nuevo cada día.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Crucigrama La Nación como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="criptico">
+          <a class="juego-link" href="https://criptico.es/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=criptico.es&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Críptico</span>
+              <span class="juego-desc">Una definición críptica por día para descifrar.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Críptico como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="mini-criptico">
+          <a class="juego-link" href="https://minicriptico.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=minicriptico.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Mini Críptico</span>
+              <span class="juego-desc">Un crucigrama críptico cortito, nuevo todos los días.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Mini Críptico como jugado hoy"></button>
         </li>
       </ul>
     </section>
@@ -355,78 +420,6 @@
             <span class="juego-idioma" title="En inglés">EN</span>
           </a>
           <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Inkwell Games como jugado hoy"></button>
-        </li>
-      </ul>
-    </section>
-
-    <section class="categoria" id="ingenio" data-cat="ingenio">
-      <h2>Ingenio</h2>
-      <ul class="juegos">
-        <li class="juego" data-id="fermi">
-          <a class="juego-link" href="https://fermi.gg/" target="_blank" rel="noopener">
-            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=fermi.gg&amp;sz=64" alt="" width="32" height="32" loading="lazy">
-            <span class="juego-texto">
-              <span class="juego-nombre">Fermi</span>
-              <span class="juego-desc">Tres preguntas imposibles y una sola estimación para cada una.</span>
-            </span>
-            <span class="juego-idioma" title="En inglés">EN</span>
-          </a>
-          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Fermi como jugado hoy"></button>
-        </li>
-        <li class="juego" data-id="krillion">
-          <a class="juego-link" href="https://krillion.io/" target="_blank" rel="noopener">
-            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=krillion.io&amp;sz=64" alt="" width="32" height="32" loading="lazy">
-            <span class="juego-texto">
-              <span class="juego-nombre">Krillion</span>
-              <span class="juego-desc">Siete consignas a contrarreloj. Las respuestas menos obvias suman más.</span>
-            </span>
-            <span class="juego-idioma" title="En inglés">EN</span>
-          </a>
-          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Krillion como jugado hoy"></button>
-        </li>
-        <li class="juego" data-id="herdict">
-          <a class="juego-link" href="https://herdict.fun/" target="_blank" rel="noopener">
-            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=herdict.fun&amp;sz=64" alt="" width="32" height="32" loading="lazy">
-            <span class="juego-texto">
-              <span class="juego-nombre">Herdict</span>
-              <span class="juego-desc">Siete preguntas que se responden con un número: adiviná cuál elige la mayoría.</span>
-            </span>
-            <span class="juego-idioma" title="En inglés">EN</span>
-          </a>
-          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Herdict como jugado hoy"></button>
-        </li>
-        <li class="juego" data-id="noillirk">
-          <a class="juego-link" href="https://noillirk.com/" target="_blank" rel="noopener">
-            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=noillirk.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
-            <span class="juego-texto">
-              <span class="juego-nombre">Noillirk</span>
-              <span class="juego-desc">El Krillion al revés: diez consignas donde suma más la respuesta más común.</span>
-            </span>
-            <span class="juego-idioma" title="En inglés">EN</span>
-          </a>
-          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Noillirk como jugado hoy"></button>
-        </li>
-        <li class="juego" data-id="jetish">
-          <a class="juego-link" href="https://jetish.com/" target="_blank" rel="noopener">
-            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=jetish.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
-            <span class="juego-texto">
-              <span class="juego-nombre">Jetish</span>
-              <span class="juego-desc">Siete consignas con un número objetivo: nombrá algo que se acerque lo más posible.</span>
-            </span>
-            <span class="juego-idioma" title="En español">ES</span>
-          </a>
-          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Jetish como jugado hoy"></button>
-        </li>
-        <li class="juego" data-id="size-it-up">
-          <a class="juego-link" href="https://magnitudle.com/size-it-up" target="_blank" rel="noopener">
-            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=magnitudle.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
-            <span class="juego-texto">
-              <span class="juego-nombre">Size It Up</span>
-              <span class="juego-desc">Ajustá el tamaño de cinco siluetas comparándolas con algo conocido.</span>
-            </span>
-            <span class="juego-idioma" title="En inglés">EN</span>
-          </a>
-          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Size It Up como jugado hoy"></button>
         </li>
       </ul>
     </section>
