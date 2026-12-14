@@ -54,10 +54,11 @@
   <div class="barra-fija">
     <div class="barra-fija-contenido contenedor">
       <p class="contador" id="progreso" aria-live="polite" title="Juegos que jugaste hoy">
-        <span class="solo-lector">Hoy jugaste </span><strong id="progreso-cuenta">0</strong><span aria-hidden="true">/</span><span class="solo-lector"> de </span><span id="progreso-total">24</span>
+        <span class="solo-lector">Hoy jugaste </span><strong id="progreso-cuenta">0</strong><span aria-hidden="true">/</span><span class="solo-lector"> de </span><span id="progreso-total">28</span>
       </p>
       <nav class="indice" aria-label="Categorías">
         <ul>
+          <li><a href="#mas-jugados">Más jugados</a></li>
           <li><a href="#futbol">Fútbol</a></li>
           <li><a href="#crucigramas">Crucigramas</a></li>
           <li><a href="#geografia">Geografía</a></li>
@@ -72,6 +73,13 @@
   </div>
 
   <main id="contenido" class="contenedor">
+
+    <!-- La llena js/app.js con los juegos más abiertos de los últimos 30 días. -->
+    <section class="categoria" id="mas-jugados">
+      <h2>Más jugados</h2>
+      <p class="categoria-nota" id="mas-jugados-nota">Todavía no hay datos: a medida que abras juegos, acá van a aparecer los que más jugás.</p>
+      <ul class="juegos" id="mas-jugados-lista"></ul>
+    </section>
 
     <section class="categoria" id="futbol" data-cat="futbol">
       <h2>Fútbol</h2>
@@ -376,13 +384,57 @@
           </a>
           <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Krillion como jugado hoy"></button>
         </li>
+        <li class="juego" data-id="herdict">
+          <a class="juego-link" href="https://herdict.fun/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=herdict.fun&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Herdict</span>
+              <span class="juego-desc">Siete preguntas que se responden con un número: adiviná cuál elige la mayoría.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Herdict como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="noillirk">
+          <a class="juego-link" href="https://noillirk.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=noillirk.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Noillirk</span>
+              <span class="juego-desc">El Krillion al revés: diez consignas donde suma más la respuesta más común.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Noillirk como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="jetish">
+          <a class="juego-link" href="https://jetish.com/" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=jetish.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Jetish</span>
+              <span class="juego-desc">Siete consignas con un número objetivo: nombrá algo que se acerque lo más posible.</span>
+            </span>
+            <span class="juego-idioma" title="En español">ES</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Jetish como jugado hoy"></button>
+        </li>
+        <li class="juego" data-id="size-it-up">
+          <a class="juego-link" href="https://magnitudle.com/size-it-up" target="_blank" rel="noopener">
+            <img class="juego-icono" src="https://www.google.com/s2/favicons?domain=magnitudle.com&amp;sz=64" alt="" width="32" height="32" loading="lazy">
+            <span class="juego-texto">
+              <span class="juego-nombre">Size It Up</span>
+              <span class="juego-desc">Ajustá el tamaño de cinco siluetas comparándolas con algo conocido.</span>
+            </span>
+            <span class="juego-idioma" title="En inglés">EN</span>
+          </a>
+          <button class="juego-check" type="button" aria-pressed="false" aria-label="Marcar Size It Up como jugado hoy"></button>
+        </li>
       </ul>
     </section>
 
   </main>
 
   <footer class="pie contenedor">
-    <p>Cada juego pertenece a sus creadores; esta página solo reúne los links. Lo que marcás como jugado se guarda en tu navegador y se reinicia a la medianoche.</p>
+    <p>Cada juego pertenece a sus creadores; esta página solo reúne los links. Lo que marcás como jugado se guarda en tu navegador y se reinicia a la medianoche. Los más jugados salen de los juegos que abriste en los últimos 30 días en este dispositivo.</p>
   </footer>
 
   <script src="js/app.js"></script>

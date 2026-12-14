@@ -4,6 +4,9 @@
   var root = document.documentElement;
   var CLAVE_JUGADOS = 'minijuegos:jugados';
   var CLAVE_TEMA = 'minijuegos:tema';
+  var CLAVE_VISITAS = 'minijuegos:visitas';
+  var DIAS_RANKING = 30;
+  var MAX_RANKING = 8;
 
   /* ---------- Almacenamiento seguro (puede fallar en modo privado) ---------- */
   function leer(clave) {
@@ -14,8 +17,8 @@
   }
 
   /* ---------- Fecha local (AAAA-MM-DD), para reiniciar a la medianoche ---------- */
-  function hoy() {
-    var d = new Date();
+  function hoy() { return fechaTexto(new Date()); }
+  function fechaTexto(d) {
     var mm = String(d.getMonth() + 1).padStart(2, '0');
     var dd = String(d.getDate()).padStart(2, '0');
     return d.getFullYear() + '-' + mm + '-' + dd;
@@ -38,6 +41,7 @@
 
   /* ---------- Juegos jugados hoy ---------- */
   var juegos = Array.prototype.slice.call(document.querySelectorAll('.juego'));
+  var copias = {}; // id -> tarjeta repetida en "Más jugados" (no suma en el contador)
 
   function cargarJugados() {
     var datos = null;
@@ -55,10 +59,9 @@
   }
 
   function pintarJugados() {
-    var cuenta = 0;
-    juegos.forEach(function (li) {
+    var cuenta = juegos.filter(function (li) { return estado.ids.indexOf(li.dataset.id) !== -1; }).length;
+    juegos.concat(Object.keys(copias).map(function (id) { return copias[id]; })).forEach(function (li) {
       var jugado = estado.ids.indexOf(li.dataset.id) !== -1;
-      if (jugado) cuenta++;
       li.classList.toggle('jugado', jugado);
       var boton = li.querySelector('.juego-check');
       if (boton) {
@@ -80,6 +83,7 @@
 
   function ordenarJugados() {
     document.querySelectorAll('.juegos').forEach(function (ul) {
+      if (ul === listaRanking) return; // "Más jugados" mantiene el orden del ranking
       var items = Array.prototype.slice.call(ul.children);
       var ordenados = items.slice().sort(function (a, b) {
         var ja = estado.ids.indexOf(a.dataset.id) !== -1 ? 1 : 0;
@@ -91,11 +95,75 @@
     });
   }
 
+  /* ---------- Más jugados: cuántas veces se abrió cada juego en los últimos 30 días ----------
+     Se guarda por día: { "AAAA-MM-DD": { "id-del-juego": veces } } */
+  var listaRanking = document.getElementById('mas-jugados-lista');
+  var notaRanking = document.getElementById('mas-jugados-nota');
+  var notaVacia = notaRanking.textContent;
+
+  function cargarVisitas() {
+    var datos = null;
+    try { datos = JSON.parse(leer(CLAVE_VISITAS)); } catch (e) {}
+    var d = new Date();
+    var desde = fechaTexto(new Date(d.getFullYear(), d.getMonth(), d.getDate() - DIAS_RANKING + 1));
+    var vigentes = {};
+    Object.keys(datos || {}).forEach(function (fecha) {
+      if (fecha >= desde && datos[fecha] && typeof datos[fecha] === 'object') vigentes[fecha] = datos[fecha];
+    });
+    return vigentes;
+  }
+
+  function sumarVisita(id) {
+    var visitas = cargarVisitas();
+    var dia = visitas[hoy()] || (visitas[hoy()] = {});
+    dia[id] = (dia[id] || 0) + 1;
+    guardar(CLAVE_VISITAS, JSON.stringify(visitas));
+  }
+
+  // Igual que el orden de las secciones, se actualiza al cargar y al volver a la página.
+  function pintarRanking() {
+    var visitas = cargarVisitas();
+    var ranking = juegos.map(function (li) {
+      var r = { li: li, id: li.dataset.id, veces: 0, ultima: '' };
+      Object.keys(visitas).forEach(function (fecha) {
+        var n = Number(visitas[fecha][r.id]) || 0;
+        r.veces += n;
+        if (n && fecha > r.ultima) r.ultima = fecha;
+      });
+      return r;
+    }).filter(function (r) { return r.veces > 0; }).sort(function (a, b) {
+      // Si empatan, primero el que se jugó más recientemente.
+      return (b.veces - a.veces) || (a.ultima < b.ultima ? 1 : a.ultima > b.ultima ? -1 : 0) || (a.li.dataset.orden - b.li.dataset.orden);
+    }).slice(0, MAX_RANKING);
+
+    var tarjetas = ranking.map(function (r) {
+      var li = copias[r.id];
+      if (!li) {
+        li = copias[r.id] = r.li.cloneNode(true);
+        var nuevo = document.createElement('span');
+        nuevo.className = 'juego-veces';
+        li.querySelector('.juego-texto').appendChild(nuevo);
+        conectar(li);
+      }
+      li.querySelector('.juego-veces').textContent = r.veces === 1 ? '1 vez' : r.veces + ' veces';
+      return li;
+    });
+
+    var actuales = Array.prototype.slice.call(listaRanking.children);
+    var cambio = actuales.length !== tarjetas.length || tarjetas.some(function (li, i) { return li !== actuales[i]; });
+    if (cambio) {
+      listaRanking.textContent = '';
+      tarjetas.forEach(function (li) { listaRanking.appendChild(li); });
+    }
+    notaRanking.textContent = tarjetas.length ? 'Los que más abriste en los últimos ' + DIAS_RANKING + ' días.' : notaVacia;
+    pintarJugados();
+  }
+
   function revisarCambioDeDia() {
     if (estado.fecha !== hoy()) {
       estado = { fecha: hoy(), ids: [] };
       guardarJugados();
-      pintarJugados();
+      pintarRanking();
       ordenarJugados();
     }
     pintarFecha();
@@ -110,14 +178,16 @@
     pintarJugados();
   }
 
-  juegos.forEach(function (li) {
+  function conectar(li) {
     var id = li.dataset.id;
     var link = li.querySelector('.juego-link');
     var boton = li.querySelector('.juego-check');
 
-    // Al abrir un juego (clic normal, Ctrl+clic o clic con la rueda) se marca como jugado.
-    link.addEventListener('click', function () { marcar(id, true); });
-    link.addEventListener('auxclick', function (e) { if (e.button === 1) marcar(id, true); });
+    // Al abrir un juego (clic normal, Ctrl+clic o clic con la rueda) se marca como jugado
+    // y suma una visita para "Más jugados". El círculo solo marca: no suma visitas.
+    function abrir() { sumarVisita(id); marcar(id, true); }
+    link.addEventListener('click', abrir);
+    link.addEventListener('auxclick', function (e) { if (e.button === 1) abrir(); });
 
     boton.addEventListener('click', function () {
       marcar(id, estado.ids.indexOf(id) === -1);
@@ -126,15 +196,17 @@
     // Si un ícono no carga, se oculta para no dejar un hueco roto.
     var icono = li.querySelector('.juego-icono');
     if (icono) icono.addEventListener('error', function () { icono.style.visibility = 'hidden'; });
-  });
+  }
+  juegos.forEach(conectar);
 
   // Sincroniza si hay otra pestaña de la página abierta.
   window.addEventListener('storage', function (e) {
     if (e.key === CLAVE_JUGADOS) { estado = cargarJugados(); pintarJugados(); if (document.hidden) ordenarJugados(); }
+    if (e.key === CLAVE_VISITAS && document.hidden) pintarRanking();
     if (e.key === CLAVE_TEMA) { aplicarTema(leer(CLAVE_TEMA) || 'auto'); }
   });
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) { estado = cargarJugados(); revisarCambioDeDia(); pintarJugados(); ordenarJugados(); marcarCategoriaActiva(); }
+    if (!document.hidden) { estado = cargarJugados(); revisarCambioDeDia(); pintarRanking(); ordenarJugados(); marcarCategoriaActiva(); }
   });
   setInterval(revisarCambioDeDia, 60 * 1000);
 
@@ -212,7 +284,7 @@
 
   /* ---------- Inicio ---------- */
   pintarFecha();
-  pintarJugados();
+  pintarRanking();
   ordenarJugados();
   marcarCategoriaActiva();
   aplicarTema(root.dataset.tema);

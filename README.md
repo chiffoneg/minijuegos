@@ -7,7 +7,8 @@ Una página con todos mis minijuegos diarios favoritos (palabras, crucigramas, g
 ## Qué tiene
 
 - Los juegos agrupados por categoría, con una barra fija arriba para saltar a cada una; la categoría en la que estás queda resaltada.
-- **Jugados hoy:** al abrir un juego se marca solo; también se puede marcar o desmarcar con el círculo de la derecha. El contador (`0/24`) está en la barra fija. La cuenta se reinicia a la medianoche y se guarda en el navegador.
+- **Jugados hoy:** al abrir un juego se marca solo; también se puede marcar o desmarcar con el círculo de la derecha. El contador (`0/28`) está en la barra fija. La cuenta se reinicia a la medianoche y se guarda en el navegador.
+- **Más jugados:** la primera sección muestra los 8 juegos que más abriste en los últimos 30 días, con la cantidad de veces. Se cuentan los clics que abren un juego (marcar el círculo no suma) y se guardan en el navegador, así que cada dispositivo tiene su propio ranking. La cantidad de días y de juegos se cambia con `DIAS_RANKING` y `MAX_RANKING` en `js/app.js`.
 - **Pendientes primero:** los juegos ya jugados pasan al final de su sección cuando volvés a la página.
 - **Instalable:** se puede agregar a la pantalla de inicio del celular y abrir como una app.
 - **Vista previa** con imagen al compartir el link.
