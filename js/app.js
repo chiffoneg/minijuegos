@@ -99,7 +99,6 @@
      Se guarda por día: { "AAAA-MM-DD": { "id-del-juego": veces } } */
   var listaRanking = document.getElementById('mas-jugados-lista');
   var notaRanking = document.getElementById('mas-jugados-nota');
-  var notaVacia = notaRanking.textContent;
 
   function cargarVisitas() {
     var datos = null;
@@ -139,13 +138,11 @@
     var tarjetas = ranking.map(function (r) {
       var li = copias[r.id];
       if (!li) {
+        // Versión chica de la tarjeta: solo el ícono y el nombre.
         li = copias[r.id] = r.li.cloneNode(true);
-        var nuevo = document.createElement('span');
-        nuevo.className = 'juego-veces';
-        li.querySelector('.juego-texto').appendChild(nuevo);
+        li.querySelectorAll('.juego-desc, .juego-idioma, .juego-check').forEach(function (el) { el.remove(); });
         conectar(li);
       }
-      li.querySelector('.juego-veces').textContent = r.veces === 1 ? '1 vez' : r.veces + ' veces';
       return li;
     });
 
@@ -155,7 +152,7 @@
       listaRanking.textContent = '';
       tarjetas.forEach(function (li) { listaRanking.appendChild(li); });
     }
-    notaRanking.textContent = tarjetas.length ? 'Los que más abriste en los últimos ' + DIAS_RANKING + ' días.' : notaVacia;
+    notaRanking.hidden = tarjetas.length > 0;
     pintarJugados();
   }
 
@@ -189,7 +186,7 @@
     link.addEventListener('click', abrir);
     link.addEventListener('auxclick', function (e) { if (e.button === 1) abrir(); });
 
-    boton.addEventListener('click', function () {
+    if (boton) boton.addEventListener('click', function () {
       marcar(id, estado.ids.indexOf(id) === -1);
     });
 

@@ -179,7 +179,6 @@ main { padding-top: 4px; padding-bottom: 32px; }
 .juego-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .juego-nombre { font-weight: 600; font-size: 0.98rem; line-height: 1.3; letter-spacing: -0.01em; }
 .juego-desc { color: var(--tinta-suave); font-size: 0.84rem; line-height: 1.4; }
-.juego-veces { margin-top: 2px; font-family: var(--fuente-mono); font-size: 0.72rem; color: var(--acento); }
 .juego-idioma {
   flex: none; align-self: flex-start;
   font-family: var(--fuente-mono); font-size: 0.65rem; font-weight: 600; letter-spacing: .06em;
@@ -203,6 +202,13 @@ main { padding-top: 4px; padding-bottom: 32px; }
 .juego-check[aria-pressed="true"]::before { content: "✓"; background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
 
 .juego.jugado .juego-link { opacity: .5; }
+
+/* Más jugados: tarjetas chicas, solo con el ícono y el nombre */
+#mas-jugados-lista { display: flex; flex-wrap: wrap; gap: 8px; }
+#mas-jugados-lista .juego { max-width: 100%; }
+#mas-jugados-lista .juego-link { align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px 8px 10px; border-radius: 10px; }
+#mas-jugados-lista .juego-icono { margin-top: 0; }
+#mas-jugados-lista .juego-nombre { font-size: 0.92rem; }
 
 /* ---------- Pie ---------- */
 .pie { padding-top: 24px; padding-bottom: 48px; color: var(--tinta-suave); font-size: 0.85rem; }
