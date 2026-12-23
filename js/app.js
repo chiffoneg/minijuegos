@@ -6,7 +6,7 @@
   var CLAVE_TEMA = 'minijuegos:tema';
   var CLAVE_VISITAS = 'minijuegos:visitas';
   var DIAS_RANKING = 30;
-  var MAX_RANKING = 8;
+  var MAX_RANKING = 15;
 
   /* ---------- Almacenamiento seguro (puede fallar en modo privado) ---------- */
   function leer(clave) {
